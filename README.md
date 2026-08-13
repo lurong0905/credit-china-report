@@ -1,6 +1,6 @@
 # credit-china-report 技能
 
-从信用中国(creditchina.gov.cn)下载企业信用信息报告PDF，并自动发送到当前飞书用户自己的账号。
+从信用中国(creditchina.gov.cn)下载企业信用信息报告PDF，自动将PDF逐页转为高清PNG图片（200 DPI，适合插入Word标书），并将PDF和图片打包发送到当前飞书用户自己的账号。
 
 ## 一键安装
 
@@ -15,13 +15,9 @@ npx skills add ./credit-china-report -g -y
 
 ### 方式二：从 GitHub 安装
 
-将此仓库推送到 GitHub 后，其他人运行：
-
 ```bash
-npx skills add <你的GitHub用户名>/credit-china-report -g -y
+npx skills add lurong0905/credit-china-report -g -y
 ```
-
-例如：`npx skills add yourname/credit-china-report -g -y`
 
 ### 安装参数说明
 
@@ -32,7 +28,7 @@ npx skills add <你的GitHub用户名>/credit-china-report -g -y
 完整命令（推荐）：
 
 ```bash
-npx skills add ./credit-china-report -g -y --copy
+npx skills add lurong0905/credit-china-report -g -y --copy
 ```
 
 ## 使用方法
@@ -44,9 +40,15 @@ npx skills add ./credit-china-report -g -y --copy
 - "下载企业信用报告"
 - "下载信用信息报告"
 
-默认下载"江苏道众能源科技有限公司"的报告并发送给当前用户自己。也可以指定其他企业名称或接收方。
+默认下载"江苏道众能源科技有限公司"的报告，自动逐页转为PNG图片，并将PDF和图片zip包发送给当前用户自己。也可以指定其他企业名称或接收方。
+
+## 输出内容
+
+1. **PDF原文件**：企业信用信息报告
+2. **逐页PNG图片**：200 DPI高清，A4尺寸约1653×2339像素，按 page_01.png、page_02.png... 命名，可直接插入Word标书
 
 ## 前置要求
 
 - 浏览器GUI环境（用于访问信用中国网站并处理验证码）
 - lark-cli 已登录（用于获取用户信息和发送文件到飞书）
+- Python3 + PyMuPDF（用于PDF转图片，未安装时自动用 pip3 install PyMuPDF）
