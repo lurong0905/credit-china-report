@@ -116,6 +116,17 @@ ls -la "./{企业名称}_images/"
 ```
 确认图片数量与PDF页数一致。
 
+**重要——飞书上传大小限制兜底（实测必查）：**
+200 DPI 的 PNG 单页约 2.6MB，12 页打包 zip 约 65MB，会超过飞书 IM 文件上传限制（HTTP 413 Request Entity Too Large，单文件上限约 25MB）。因此打包前先估算体积：
+- 若 PNG 打包后 ≤ 20MB：直接打包 PNG 发送
+- 若 PNG 打包后 > 20MB（12 页 A4 报告必然超限）：改用高质量 JPEG（jpg_quality=92，视觉与 PNG 几乎无差，12 页合计约 9MB），代码如下：
+```python
+for i, page in enumerate(doc):
+    pix = page.get_pixmap(matrix=mat, alpha=False)
+    pix.save(os.path.join(out_dir, f"page_{i+1:02d}.jpg"), jpg_quality=92)
+```
+本地保留 PNG 原片，飞书发送 JPEG 压缩包。
+
 ### 步骤8：打包图片并发送到飞书
 1. 将PDF复制到当前工作目录：
 ```bash
@@ -155,6 +166,7 @@ cd 当前工作目录 && zip -r "{企业名称}_images.zip" "{企业名称}_imag
 | 文件下载不完整 | 检查文件大小（正常约2.8MB），异常则重新点击下载 |
 | PyMuPDF未安装 | 执行 `pip3 install PyMuPDF` 安装；若安装失败则用 pdftoppm 备选方案 |
 | 图片数量与页数不符 | 检查PDF是否加密或损坏，重新下载后再转换 |
+| 发送图片zip报 HTTP 413 / 502 | 文件超过飞书IM上传上限（约25MB），改用 JPEG q92 重新生成并打包；502 且标记 retryable 可先重试一次 |
 | 获取用户信息失败 | 检查 lark-cli 登录状态，重试一次；仍失败则请用户手动提供接收方ID |
 | lark-cli发送失败 | 检查接收方ID是否正确、文件路径是否存在，重试一次 |
 
