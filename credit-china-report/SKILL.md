@@ -67,12 +67,14 @@ description: 从信用中国网站(creditchina.gov.cn)下载企业信用信息�
 4. 等待下载完成（约2.8MB，通常3-5秒）
 
 ### 步骤6：确认文件下载
-下载的PDF文件保存在 `/sandboxdata/workspace/file/Downloads/` 目录，文件名为 `{企业名称}.pdf`。
+下载的PDF文件可能保存在以下两个位置之一（以实际文件修改时间为准，选择最新生成的文件）：
+- `/home/user/Downloads/{企业名称}.pdf`（2026-09 起浏览器默认下载目录，优先检查）
+- `/sandboxdata/workspace/file/Downloads/`（旧目录）
 验证方法：
 ```bash
-ls -la /sandboxdata/workspace/file/Downloads/
+ls -la --time-style=full-iso /home/user/Downloads/ /sandboxdata/workspace/file/Downloads/ 2>/dev/null
 ```
-确认文件存在、大小约2.8MB、修改时间为最新。
+确认文件存在、大小约2.8MB、修改时间为最新（对比两个目录的同名文件，选时间最新的）。
 也可点击浏览器右上角下载图标查看下载历史确认。
 
 ### 步骤7：PDF逐页转PNG图片（默认执行）
